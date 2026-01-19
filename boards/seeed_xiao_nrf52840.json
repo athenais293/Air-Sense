@@ -1,0 +1,31 @@
+{
+  "build": {
+    "core": "arduino",
+    "cpu": "cortex-m4",
+    "f_cpu": "64000000L",
+    "mcu": "nrf52840_xxaa",
+    "board": "seeed_xiao_nrf52840"
+  },
+  "frameworks": ["arduino"],
+  "name": "Seeed XIAO nRF52840 (Community)",
+  "id": "seeed_xiao_nrf52840",
+  "platforms": ["nordicnrf52"],
+  "upload": {
+    "maximum_ram_size": 262144,
+    "maximum_size": 1048576,
+    "protocols": ["nrfutil", "jlink", "openocd", "dfu"]
+  },
+  "debug": {
+    "tools": {
+      "jlink": {
+        "onboard": true,
+        "server": {
+          "package": "tool-jlink",
+          "arguments": []
+        }
+      }
+    }
+  },
+  "url": "https://www.seeedstudio.com",
+  "vendor": "Seeed"
+}

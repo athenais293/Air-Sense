@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/history_screen.dart';
+import 'services/firebase_service.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  try {
+    await FirebaseService().initialize();
+  } catch (e) {
+    print('Erreur initialisation Firebase: $e');
+  }
+  
   runApp(const MyApp());
 }
 
@@ -34,6 +44,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   final List<Widget> _pages = const <Widget>[
     HomeScreen(),
+    HistoryScreen(),
     ProfileScreen(),
   ];
 
@@ -55,6 +66,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Accueil',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.history),
+            label: 'Historique',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
